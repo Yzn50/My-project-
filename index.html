@@ -3,43 +3,436 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>معرض أعمالي البرمجية</title>
+  <title>TEST RP | سيرفر الحياة الواقعية</title>
   <style>
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      margin: 0;
-      padding: 40px 20px;
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-hover: #1a2333;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.35);
+      --accent: #10b981;
+      --danger: #ef4444;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    /* Navbar */
+    header {
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 14px 20px;
+    }
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span { color: var(--primary); }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: var(--card);
+      color: #fff;
+      border-color: var(--border);
+    }
+    nav button.active { border-color: var(--primary); color: var(--primary); }
+
+    /* Container & Sections */
+    .container { max-width: 1150px; margin: auto; padding: 30px 20px; }
+    .page { display: none; animation: fadeIn 0.3s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 50px 25px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+    .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+    .hero h1 { font-size: 2.3rem; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto 25px; font-size: 1.05rem; }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 20px var(--primary-glow); }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-outline { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); }
+
+    /* Grid & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: 0.2s;
+    }
+    .card:hover { border-color: #374151; background: var(--card-hover); }
+    .card h3 { margin-bottom: 8px; color: #fff; font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Forms */
+    .form-box {
+      max-width: 720px;
+      margin: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.92rem; color: #e5e7eb; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090d16;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    textarea { min-height: 95px; resize: vertical; }
+
+    /* Rules */
+    .rule-item {
+      background: var(--card);
+      border-right: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .rule-item h4 { color: #fff; margin-bottom: 4px; }
+    .rule-item p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Alert */
+    .alert {
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 15px;
+      display: none;
+      font-weight: 600;
       text-align: center;
     }
-    .card {
-      max-width: 600px;
-      margin: auto;
-      background: #1e293b;
-      padding: 30px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    }
-    h1 { color: #38bdf8; margin-top: 0; }
-    p { color: #cbd5e1; line-height: 1.7; }
-    .btn {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 12px 24px;
-      background: #38bdf8;
-      color: #0f172a;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 8px;
+    .alert.success { background: rgba(16, 185, 129, 0.15); color: var(--accent); border: 1px solid var(--accent); }
+    .alert.error { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 40px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>أهلاً بك في معرض أعمالي</h1>
-    <p>أبني وأطوّر مشاريعي البرمجية وأعرضها هنا بشكل مستمر.</p>
-    <a class="btn" href="https://github.com" target="_blank">حسابي على GitHub</a>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">TEST <span>RP</span></div>
+      <nav>
+        <button class="active" onclick="showPage('home', this)">الرئيسية</button>
+        <button onclick="showPage('whitelist', this)">التفعيل (Whitelist)</button>
+        <button onclick="showPage('jobs', this)">التقديم على القطاعات</button>
+        <button onclick="showPage('rules', this)">القوانين</button>
+        <button onclick="showPage('store', this)">المتجر</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. الصفحة الرئيسية -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="badge"><span class="dot"></span> السيرفر متصل الآن • 24/7</div>
+        <h1>مرحباً بك في مدينة <span>TEST RP</span></h1>
+        <p>تجربة حياة واقعية متكاملة، أنظمة حصرية، اقتصاد متوازن، ورقابة إدارية على مدار الساعة لضمان أفضل سيناريو لعب.</p>
+        <div class="hero-btns">
+          <a href="https://cfx.re/join/YOUR_CODE" target="_blank" class="btn btn-primary">دخول السيرفر مباشرة</a>
+          <button onclick="showPage('whitelist', document.querySelectorAll('nav button')[1])" class="btn btn-outline">تقديم طلب التفعيل</button>
+          <a href="https://discord.gg/YOUR_INVITE" target="_blank" class="btn btn-outline">سيرفر الديسكورد</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>نظام تفعيل إلكتروني</h3>
+          <p>قدم اختبار التفعيل مباشرة من الموقع ويتم مراجعته من فريق الرقابة وربط رتبتك تلقائياً.</p>
+        </div>
+        <div class="card">
+          <h3>قطاعات ووظائف متكاملة</h3>
+          <p>انضم إلى الأمن العام، الهلال الأحمر، ورش الصيانة، أو أسس مشروعك وعصابتك الخاصة.</p>
+        </div>
+        <div class="card">
+          <h3>حماية وأداء مستقر</h3>
+          <p>ملفات مخصصة وسكربتات خفيفة لضمان أعلى فريمات وبدون تقطيع لجميع اللاعبين.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. صفحة التفعيل (Whitelist) -->
+    <section id="whitelist" class="page">
+      <div class="form-box">
+        <h2 style="margin-bottom: 8px;">اختبار التفعيل الإلكتروني - TEST RP</h2>
+        <p style="color: var(--muted); margin-bottom: 20px; font-size: 0.92rem;">يرجى الإجابة بدقة وواقعية. سيتم إرسال طلبك مباشرة إلى إدارة التفعيل.</p>
+
+        <form id="whitelistForm" onsubmit="submitForm(event, 'طلب تفعيل جديد (Whitelist)')">
+          <div class="form-group">
+            <label>اسمك في الديسكورد (Username + ID)</label>
+            <input type="text" name="Discord" placeholder="مثال: ahmed_rp (123456789012345678)" required />
+          </div>
+
+          <div class="form-group">
+            <label>العمر الحقيقي</label>
+            <input type="number" name="Age" min="15" max="60" placeholder="مثال: 20" required />
+          </div>
+
+          <div class="form-group">
+            <label>اسم الشخصية في المدينة (بالعربي أو الإنجليزي)</label>
+            <input type="text" name="Character_Name" placeholder="مثال: فهد العتيبي" required />
+          </div>
+
+          <div class="form-group">
+            <label>قصة الشخصية (Backstory) - لا تقل عن 3 أسطر</label>
+            <textarea name="Backstory" placeholder="اكتب ماضي شخصيتك، هدفها من دخول مدينة TEST، وطباعها..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>ما هو مفهوم الـ MetaGaming و الـ PowerGaming؟</label>
+            <textarea name="RP_Concepts" placeholder="اشرح المفهومين بأسلوبك مع مثال بسيط..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>سيناريو: تم تهديدك بسلاح ناري من شخصين وأنت أعزل، كيف تتصرف؟</label>
+            <textarea name="Scenario" placeholder="اكتب تصرفك بناءً على قانون تقدير الحياة (NVL)..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال طلب التفعيل</button>
+          <div id="whitelistAlert" class="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. صفحة التقديم على القطاعات -->
+    <section id="jobs" class="page">
+      <div class="form-box">
+        <h2 style="margin-bottom: 8px;">التقديم على القطاعات المعتمدة</h2>
+        <p style="color: var(--muted); margin-bottom: 20px; font-size: 0.92rem;">اختر القطاع الذي ترغب بالانضمام إليه داخل مدينة TEST RP.</p>
+
+        <form id="jobsForm" onsubmit="submitForm(event, 'طلب توظيف في قطاع')">
+          <div class="form-group">
+            <label>القطاع المطلوب</label>
+            <select name="Department" required>
+              <option value="الأمن العام (LSPD)">الأمن العام (LSPD)</option>
+              <option value="الهلال الأحمر / الإسعاف (EMS)">الهلال الأحمر / الإسعاف (EMS)</option>
+              <option value="الميكانيك وتعديل السيارات">الميكانيك وتعديل السيارات</option>
+              <option value="فريق الرقابة والإدارة (Staff)">فريق الرقابة والإدارة (Staff)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>اسم الشخصية + الديسكورد</label>
+            <input type="text" name="Applicant" placeholder="اسم شخصيتك / حسابك في الديسكورد" required />
+          </div>
+
+          <div class="form-group">
+            <label>ساعات تواجدك اليومية</label>
+            <input type="text" name="Hours" placeholder="مثال: 4 ساعات يومياً في المساء" required />
+          </div>
+
+          <div class="form-group">
+            <label>خبراتك السابقة ولماذا اخترت هذا القطاع؟</label>
+            <textarea name="Experience" placeholder="اذكر خبرتك في مجال القطاع..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال طلب التوظيف</button>
+          <div id="jobsAlert" class="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. صفحة القوانين -->
+    <section id="rules" class="page">
+      <h2 style="margin-bottom: 16px;">قوانين سيرفر TEST RP</h2>
+      <div class="rule-item">
+        <h4>1. تقدير الحياة (NVL - No Value of Life)</h4>
+        <p>يجب الخوف على حياة شخصيتك في جميع المواقف. عند تهديدك بسلاح، يمنع المقاومة أو الهروب غير المنطقي.</p>
+      </div>
+      <div class="rule-item">
+        <h4>2. منع استغلال المعلومات الخارجية (MetaGaming)</h4>
+        <p>يمنع استخدام أي معلومة حصلت عليها من البثوث أو الديسكورد داخل أحداث المدينة.</p>
+      </div>
+      <div class="rule-item">
+        <h4>3. منع الأفعال الخارقة (PowerGaming)</h4>
+        <p>يمنع القيام بأفعال غير واقعية أو إجبار الطرف الآخر على سيناريو دون إعطائه فرصة للتفاعل.</p>
+      </div>
+      <div class="rule-item">
+        <h4>4. القتل العشوائي والصدم (RDM & VDM)</h4>
+        <p>يمنع القتل أو الصدم بالمركبة بدون سبب رول بلاي واضح وتهديد مسبق.</p>
+      </div>
+      <div class="rule-item">
+        <h4>5. المناطق الآمنة (Safe Zones)</h4>
+        <p>المستشفيات، مراكز الشرطة، ومناطق التوظيف العامة مناطق آمنة يمنع فيها الخطف أو السرقة أو إطلاق النار.</p>
+      </div>
+    </section>
+
+    <!-- 5. صفحة المتجر -->
+    <section id="store" class="page">
+      <h2 style="margin-bottom: 8px;">متجر TEST RP الرسمي</h2>
+      <p style="color: var(--muted); margin-bottom: 20px;">جميع الباقات تدعم استمرار السيرفر وتُسلّم تلقائياً داخل المدينة عبر Tebex.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>باقة الداعم البرونزية</h3>
+          <p style="margin: 10px 0;">أولوية دخول في الطابور + رتبة داعم في الديسكورد + لوحة مركبة مميزة.</p>
+          <a href="https://tebex.io" target="_blank" class="btn btn-primary" style="width: 100%; margin-top: 10px;">شراء عبر المتجر</a>
+        </div>
+        <div class="card">
+          <h3>باقة المشاريع والمتاجر</h3>
+          <p style="margin: 10px 0;">امتلاك مطعم أو كراج خاص داخل المدينة مع إدارة الموظفين والرواتب.</p>
+          <a href="https://tebex.io" target="_blank" class="btn btn-primary" style="width: 100%; margin-top: 10px;">شراء عبر المتجر</a>
+        </div>
+        <div class="card">
+          <h3>باقة السيارات الخاصة</h3>
+          <p style="margin: 10px 0;">سيارة مستوردة خاصة غير متوفرة في المعرض العام مع تعديلات كاملة.</p>
+          <a href="https://tebex.io" target="_blank" class="btn btn-primary" style="width: 100%; margin-top: 10px;">شراء عبر المتجر</a>
+        </div>
+      </div>
+    </section>
+
   </div>
+
+  <footer>
+    جميع الحقوق محفوظة © 2026 سيرفر TEST RP — غير تابع لشركة Rockstar Games
+  </footer>
+
+  <script>
+    // ضع رابط Webhook الخاص بروم التفعيل في الديسكورد هنا:
+    const DISCORD_WEBHOOK_URL = "PUT_YOUR_DISCORD_WEBHOOK_URL_HERE";
+
+    function showPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    async function submitForm(e, title) {
+      e.preventDefault();
+      const form = e.target;
+      const alertBox = form.querySelector('.alert');
+      const formData = new FormData(form);
+
+      let fields = [];
+      formData.forEach((value, key) => {
+        fields.push({ name: key, value: String(value).slice(0, 1000), inline: false });
+      });
+
+      if (DISCORD_WEBHOOK_URL === "PUT_YOUR_DISCORD_WEBHOOK_URL_HERE") {
+        alertBox.className = "alert success";
+        alertBox.style.display = "block";
+        alertBox.textContent = "تم استلام الطلب تجريبياً! (أضف رابط Discord Webhook في الكود ليصلك فوراً على الديسكورد)";
+        form.reset();
+        return;
+      }
+
+      try {
+        const res = await fetch(DISCORD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            embeds: [{
+              title: "📋 " + title + " — TEST RP",
+              color: 3900150,
+              fields: fields,
+              timestamp: new Date().toISOString()
+            }]
+          })
+        });
+
+        if (res.ok) {
+          alertBox.className = "alert success";
+          alertBox.style.display = "block";
+          alertBox.textContent = "✅ تم إرسال طلبك بنجاح! سيتم مراجعته من الإدارة قريباً.";
+          form.reset();
+        } else {
+          throw new Error("Webhook Error");
+        }
+      } catch (err) {
+        alertBox.className = "alert error";
+        alertBox.style.display = "block";
+        alertBox.textContent = "❌ تعذر إرسال الطلب حالياً، تأكد من رابط الـ Webhook.";
+      }
+    }
+  </script>
 </body>
 </html>
